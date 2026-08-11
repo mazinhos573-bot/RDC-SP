@@ -82,27 +82,24 @@
         <div class="p-3 grid grid-cols-5 gap-2">
             <div class="card-total-rotas text-white p-3 rounded flex justify-between items-center h-24">
                 <div class="text-center flex-1">
-                    <p class="text-[10px] font-bold uppercase leading-tight">Total SP2<br><span class="font-normal opacity-90 text-[8px]">Principal</span></p><span class="font-normal opacity-90 text-[8px]">Total SP2 - 主程序</span></p>
+                    <p class="text-[10px] font-bold uppercase leading-tight">Total SP2<br><span class="font-normal opacity-90 text-[8px]">Principal / 主程序</span></p>
                     <p class="text-4xl font-black mt-1" id="display-sp2-p"></p>
                 </div>
                 <i class="fa-solid fa-barcode text-3xl opacity-30 mr-2"></i>
             </div>
             <div class="card-risco-medio text-white p-3 rounded flex justify-between items-center h-24">
                 <div class="text-center flex-1">
-                    <p class="text-[10px] font-bold uppercase leading-tight">Total SP2<br><span class="font-normal opacity-90 text-[8px]">Sacas Diversas<span></p><span class="font-normal opacity-90 text-[8px]">Total SP2 - 混合装</span></p>
+                    <p class="text-[10px] font-bold uppercase leading-tight">Total SP2<br><span class="font-normal opacity-90 text-[8px]">Sacas Diversas / 混合装</span></p>
                     <p class="text-4xl font-black mt-1" id="display-sp2-s"></p>
                 </div>
                 <i class="fa-solid fa-barcode text-3xl opacity-30 mr-2"></i>
             </div>
-            <div class="card-sem-rastreador-nc text-white p-3 rounded relative h-24">
-                <div class="text-center">
-                    <p class="text-[9px] font-bold uppercase leading-tight">Total SP9<br><br><span class="font-normal opacity-90 text-[7px]">总计 SP9</span></p>
+            <div class="card-sem-rastreador-nc text-white p-3 rounded flex justify-between items-center h-24">
+                <div class="text-center flex-1">
+                    <p class="text-[10px] font-bold uppercase leading-tight">Total SP9<br><span class="font-normal opacity-90 text-[8px]">总计 SP9</span></p>
                     <p class="text-4xl font-black mt-1" id="display-sp9"></p>
                 </div>
-                <div class="absolute bottom-2 right-2 flex items-center gap-1 opacity-40">
-                    <i class="fa-solid fa-eye-slash text-xl"></i>
-                    <i class="fa-solid fa-circle-info text-sm"></i>
-                </div>
+                <i class="fa-solid fa-barcode text-3xl opacity-30 mr-2"></i>
             </div>
             <div class="card-risco-alto text-white p-3 rounded flex justify-between items-center h-24">
                 <div class="text-center flex-1">
@@ -145,7 +142,7 @@
             </div>
             <div class="col-span-3 card-aderencia text-white p-3 rounded flex justify-between items-center h-24">
                 <div class="flex-1">
-                    <p class="text-[10px] font-bold uppercase leading-tight text-center">Aderência RDC<br><span class="font-normal opacity-90 text-[8px]">符合 RDC 要求</span></p>
+                    <p class="text-[10px] font-bold uppercase text-center">Aderência RDC<br><span class="font-normal opacity-90 text-[8px]">符合 RDC 要求</span></p>
                     <p class="text-5xl font-black text-center mt-1" id="display-aderencia">99%</p>
                 </div>
                 <div class="relative w-16 h-16 mr-4">
@@ -164,85 +161,81 @@
         <div class="px-3 pb-3 grid grid-cols-12 gap-3">
             <!-- BAR CHART SECTION -->
             <div class="col-span-4 border rounded p-3 bg-white">
-                <h3 class="text-[10px] font-bold text-center text-[#002B5B] uppercase mb-4">Distribuição por Transportadora<br><span class="font-normal text-[9px]">运输商分布</span></h3>
+                <h3 class="text-[10px] font-bold text-center text-[#002B5B] uppercase mb-4">Volume por Categoria<br><span class="font-normal text-[9px]">按类别划分的体积</span></h3>
                 <div class="h-40 flex items-end justify-between px-2">
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">27</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 100px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Rodovale</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-0">0</span>
+                        <div id="bar-0" class="bg-[#0B4A8C] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">SP2 Prin.</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">18</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 66px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Easy Cargo</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-1">0</span>
+                        <div id="bar-1" class="bg-[#F7B529] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">SP2 Sacas</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">8</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 30px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Rivilog</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-2">0</span>
+                        <div id="bar-2" class="bg-[#5B2C86] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">SP9</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">7</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 26px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">BV Transportes</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-3">0</span>
+                        <div id="bar-3" class="bg-[#D11F26] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">SP0</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">6</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 22px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Hoogus</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-4">0</span>
+                        <div id="bar-4" class="bg-[#2B9348] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Outros</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">5</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 18px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Coccumazzo</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-5">0</span>
+                        <div id="bar-5" class="bg-[#BF0603] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Consol.</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">3</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 11px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase text-[6px]">32X Transportes</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-6">0</span>
+                        <div id="bar-6" class="bg-[#F3722C] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Avarias</span>
                     </div>
                     <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">3</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 11px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Ceos Express</span>
-                    </div>
-                    <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">2</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 7px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Imile LH BH</span>
-                    </div>
-                    <div class="flex flex-col items-center group w-6">
-                        <span class="text-[8px] mb-1 font-bold">2</span>
-                        <div class="bg-[#002B5B] w-full bar-chart-bar" style="height: 7px;"></div>
-                        <span class="text-[7px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Rodclino</span>
+                        <span class="text-[8px] mb-1 font-bold" id="bar-val-7">0</span>
+                        <div id="bar-7" class="bg-[#007F5F] w-full bar-chart-bar" style="height: 0px;"></div>
+                        <span class="text-[6px] rotate-45 origin-left whitespace-nowrap mt-4 font-bold uppercase">Exped.</span>
                     </div>
                 </div>
             </div>
 
             <!-- DONUT CHART SECTION -->
             <div class="col-span-4 border rounded p-3 bg-white">
-                <h3 class="text-[10px] font-bold text-center text-[#002B5B] uppercase mb-4">Distribuição por Tipologia<br><span class="font-normal text-[9px]">车型分布</span></h3>
+                <h3 class="text-[10px] font-bold text-center text-[#002B5B] uppercase mb-4">Distribuição por Categoria Operacional<br><span class="font-normal text-[9px]">运营类别分布</span></h3>
                 <div class="flex items-center gap-4">
                     <div class="relative w-32 h-32">
                         <svg class="w-full h-full transform -rotate-90">
                             <!-- Simple segments for the mockup -->
-                            <circle cx="64" cy="64" r="50" stroke="#003366" stroke-width="28" fill="none" stroke-dasharray="128 186" />
-                            <circle cx="64" cy="64" r="50" stroke="#2b9348" stroke-width="28" fill="none" stroke-dasharray="113 201" stroke-dashoffset="-128" />
-                            <circle cx="64" cy="64" r="50" stroke="#f7b529" stroke-width="28" fill="none" stroke-dasharray="47 267" stroke-dashoffset="-241" />
-                            <circle cx="64" cy="64" r="50" stroke="#d11f26" stroke-width="28" fill="none" stroke-dasharray="51 263" stroke-dashoffset="-288" />
+                            <circle cx="64" cy="64" r="50" stroke="#0B4A8C" stroke-width="28" fill="none" stroke-dasharray="100 214" />
+                            <circle cx="64" cy="64" r="50" stroke="#F7B529" stroke-width="28" fill="none" stroke-dasharray="40 274" stroke-dashoffset="-100" />
+                            <circle cx="64" cy="64" r="50" stroke="#5B2C86" stroke-width="28" fill="none" stroke-dasharray="30 284" stroke-dashoffset="-140" />
+                            <circle cx="64" cy="64" r="50" stroke="#D11F26" stroke-width="28" fill="none" stroke-dasharray="25 289" stroke-dashoffset="-170" />
+                            <circle cx="64" cy="64" r="50" stroke="#2B9348" stroke-width="28" fill="none" stroke-dasharray="40 274" stroke-dashoffset="-195" />
+                            <circle cx="64" cy="64" r="50" stroke="#BF0603" stroke-width="28" fill="none" stroke-dasharray="30 284" stroke-dashoffset="-235" />
+                            <circle cx="64" cy="64" r="50" stroke="#F3722C" stroke-width="28" fill="none" stroke-dasharray="25 289" stroke-dashoffset="-265" />
+                            <circle cx="64" cy="64" r="50" stroke="#007F5F" stroke-width="28" fill="none" stroke-dasharray="24 290" stroke-dashoffset="-290" />
                         </svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center">
                             <p class="text-[9px] font-bold uppercase text-gray-500">Total</p>
-                            <p class="text-2xl font-black text-[#002B5B]" id="display-total-tipologia">86</p>
+                            <p class="text-2xl font-black text-[#002B5B]" id="display-total-tipologia"></p>
                         </div>
                     </div>
-                    <div class="flex-1 text-[8px] space-y-1.5">
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#003366]"></span> <span class="font-bold flex-1">VAN</span> <span>35 (40,70%)</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#2b9348]"></span> <span class="font-bold flex-1">VUC</span> <span>31 (36,05%)</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#f7b529]"></span> <span class="font-bold flex-1">HR</span> <span>13 (15,12%)</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#d11f26]"></span> <span class="font-bold flex-1">3/4</span> <span>14 (16,28%)</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#5b2c86]"></span> <span class="font-bold flex-1">FIORINO</span> <span>2 (2,33%)</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> <span class="font-bold flex-1">SEM CUSTO</span> <span>2 (2,33%)</span></div>
+                    <div class="flex-1 text-[8px] space-y-1">
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#0B4A8C]"></span> <span class="font-bold flex-1 uppercase">Total SP2 - Principal</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F7B529]"></span> <span class="font-bold flex-1 uppercase">Total SP2 - Sacas</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#5B2C86]"></span> <span class="font-bold flex-1 uppercase">Total SP9</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#D11F26]"></span> <span class="font-bold flex-1 uppercase">Total SP0</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#2B9348]"></span> <span class="font-bold flex-1 uppercase">Outros</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#BF0603]"></span> <span class="font-bold flex-1 uppercase">Consolidação</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F3722C]"></span> <span class="font-bold flex-1 uppercase">Total Avarias</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#007F5F]"></span> <span class="font-bold flex-1 uppercase">Total Expedição</span></div>
                     </div>
                 </div>
             </div>
@@ -256,7 +249,7 @@
                     <div class="flex items-start gap-4">
                         <div class="bg-[#f1f5f9] p-2 rounded text-[#004281]"><i class="fa-solid fa-truck-fast text-lg"></i></div>
                         <div class="flex-1">
-                            <span class="text-3xl font-black text-[#004281] mr-2" id="display-realizados">4</span>
+                            <span class="text-3xl font-black text-[#004281] mr-2" id="display-realizados"></span>
                             <div class="inline-block align-middle">
                                 <p class="font-bold text-[9px] text-[#004281] leading-tight">Carregamentos realizados</p>
                                 <p class="text-gray-500 text-[8px] leading-tight">已发货</p>
@@ -266,7 +259,7 @@
                     <div class="flex items-start gap-4">
                         <div class="bg-[#f1f5f9] p-2 rounded text-[#004281]"><i class="fa-solid fa-truck text-lg"></i></div>
                         <div class="flex-1">
-                            <span class="text-3xl font-black text-[#004281] mr-2" id="display-espera">5</span>
+                            <span class="text-3xl font-black text-[#004281] mr-2" id="display-espera"></span>
                             <div class="inline-block align-middle">
                                 <p class="font-bold text-[9px] text-[#004281] leading-tight">Carregamentos em espera</p>
                                 <p class="text-gray-500 text-[8px] leading-tight">待发货</p>
@@ -297,7 +290,7 @@
             </div>
             <div class="text-right">
                 <p class="text-[9px] font-bold uppercase" id="display-footer-name">EDMAR - RDC | T2</p>
-                <p class="text-[8px] text-gray-500" id="display-footer-name-cn">EDMAR - RDC | T2</p>
+                <p class="text-[8px] text-gray-500" id="display-footer-name-cn">EricLM.EVO</p>
             </div>
         </footer>
     </div>
@@ -328,7 +321,7 @@
                     <input type="number" name="sp9" class="w-full border p-2 rounded" value="">
                 </div>
                 <div class="space-y-2">
-                    <label class="block text-[10px] font-bold uppercase">SP0<label>
+                    <label class="block text-[10px] font-bold uppercase">SP0</label>
                     <input type="number" name="sp0" class="w-full border p-2 rounded" value="">
                 </div>
                 <div class="space-y-2">
@@ -388,24 +381,47 @@
             e.preventDefault();
             const formData = new FormData(this);
             
-            // Mapeamento de campos
-            document.getElementById('display-sp2-p').textContent = formData.get('sp2_p');
-            document.getElementById('display-sp2-s').textContent = formData.get('sp2_s');
-            document.getElementById('display-sp9').textContent = formData.get('sp9');
-            document.getElementById('display-sp0').textContent = formData.get('sp0');
-            document.getElementById('display-outros').textContent = formData.get('outros');
-            document.getElementById('display-consol').textContent = formData.get('consol');
-            document.getElementById('display-avarias').textContent = formData.get('avarias');
-            document.getElementById('display-exped').textContent = formData.get('exped');
+            // Mapeamento de campos KPI
+            const sp2p = parseInt(formData.get('sp2_p')) || 0;
+            const sp2s = parseInt(formData.get('sp2_s')) || 0;
+            const sp9 = parseInt(formData.get('sp9')) || 0;
+            const sp0 = parseInt(formData.get('sp0')) || 0;
+            const outros = parseInt(formData.get('outros')) || 0;
+            const consol = parseInt(formData.get('consol')) || 0;
+            const avarias = parseInt(formData.get('avarias')) || 0;
+            const exped = parseInt(formData.get('exped')) || 0;
+
+            document.getElementById('display-sp2-p').textContent = sp2p;
+            document.getElementById('display-sp2-s').textContent = sp2s;
+            document.getElementById('display-sp9').textContent = sp9;
+            document.getElementById('display-sp0').textContent = sp0;
+            document.getElementById('display-outros').textContent = outros;
+            document.getElementById('display-consol').textContent = consol;
+            document.getElementById('display-avarias').textContent = avarias;
+            document.getElementById('display-exped').textContent = exped;
+
+            // Outros campos
             document.getElementById('display-aderencia').textContent = formData.get('aderencia');
             document.getElementById('display-turno').textContent = formData.get('turno');
             document.getElementById('display-realizados').textContent = formData.get('realizados');
             document.getElementById('display-espera').textContent = formData.get('espera');
             document.getElementById('display-obs').textContent = formData.get('obs');
             
-            // Soma simples para o total da tipologia (exemplo ilustrativo)
-            const total = parseInt(formData.get('sp2_p')) + parseInt(formData.get('sp2_s'));
-            document.getElementById('display-total-tipologia').textContent = total;
+            // Soma total solicitada para Tipologia
+            const totalGeral = sp2p + sp2s + sp9 + sp0 + outros + consol + avarias + exped;
+            document.getElementById('display-total-tipologia').textContent = totalGeral;
+
+            // Atualização do Gráfico de Barras (Distribuição por Volume)
+            const kpiValues = [sp2p, sp2s, sp9, sp0, outros, consol, avarias, exped];
+            const maxVal = Math.max(...kpiValues, 1); // Evita divisão por zero
+
+            kpiValues.forEach((val, index) => {
+                document.getElementById(`bar-val-${index}`).textContent = val;
+                const bar = document.getElementById(`bar-${index}`);
+                // Altura máxima do container é h-40 (~160px). Usamos 120px como teto visual.
+                const visualHeight = (val / maxVal) * 120;
+                bar.style.height = `${visualHeight}px`;
+            });
 
             toggleModal();
         });
