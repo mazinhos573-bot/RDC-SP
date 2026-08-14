@@ -142,8 +142,8 @@
             </div>
             <div class="col-span-3 card-aderencia text-white p-3 rounded flex justify-between items-center h-24">
                 <div class="flex-1">
-                    <p class="text-[10px] font-bold uppercase text-center">Aderência RDC<br><span class="font-normal opacity-90 text-[8px]">符合 RDC 要求</span></p>
-                    <p class="text-5xl font-black text-center mt-1" id="display-aderencia">99%</p>
+                    <p class="text-[10px] font-bold uppercase text-center">Total Recebido Esteiras<br><span class="font-normal opacity-90 text-[8px]">总接收量 – 跑步机</span></p>
+                    <p class="text-5xl font-black text-center mt-1" id="display-aderencia"></p>
                 </div>
                 <div class="relative w-16 h-16 mr-4">
                     <svg class="w-full h-full transform -rotate-90">
@@ -233,9 +233,6 @@
                         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#5B2C86]"></span> <span class="font-bold flex-1 uppercase">Total SP9</span></div>
                         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#D11F26]"></span> <span class="font-bold flex-1 uppercase">Total SP0</span></div>
                         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#2B9348]"></span> <span class="font-bold flex-1 uppercase">Outros</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#BF0603]"></span> <span class="font-bold flex-1 uppercase">Consolidação</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F3722C]"></span> <span class="font-bold flex-1 uppercase">Total Avarias</span></div>
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#007F5F]"></span> <span class="font-bold flex-1 uppercase">Total Expedição</span></div>
                     </div>
                 </div>
             </div>
@@ -341,8 +338,8 @@
                     <input type="number" name="exped" class="w-full border p-2 rounded" value="">
                 </div>
                 <div class="space-y-2">
-                    <label class="block text-[10px] font-bold uppercase">Aderência</label>
-                    <input type="text" name="aderencia" class="w-full border p-2 rounded" value="99%">
+                    <label class="block text-[10px] font-bold uppercase">Aderência (Inativo)</label>
+                    <input type="text" name="aderencia" class="w-full border p-2 rounded bg-gray-100" value="Calculado Automaticamente" disabled>
                 </div>
                 <div class="space-y-2">
                     <label class="block text-[10px] font-bold uppercase">Turno</label>
@@ -400,16 +397,20 @@
             document.getElementById('display-avarias').textContent = avarias;
             document.getElementById('display-exped').textContent = exped;
 
+            // Lógica solicitada: Total Recebido Esteiras = Soma de SP2 Principal, SP2 Sacas, SP9 e SP0
+            const totalEsteiras = sp2p + sp2s + sp9 + sp0;
+            document.getElementById('display-aderencia').textContent = totalEsteiras;
+
             // Outros campos
-            document.getElementById('display-aderencia').textContent = formData.get('aderencia');
             document.getElementById('display-turno').textContent = formData.get('turno');
             document.getElementById('display-realizados').textContent = formData.get('realizados');
             document.getElementById('display-espera').textContent = formData.get('espera');
             document.getElementById('display-obs').textContent = formData.get('obs');
             
-            // Soma total solicitada para Tipologia
-            const totalGeral = sp2p + sp2s + sp9 + sp0 + outros + consol + avarias + exped;
-            document.getElementById('display-total-tipologia').textContent = totalGeral;
+            // Lógica solicitada: Distribuição por Categoria Operacional (Donut central) 
+            // Soma de SP2 Principal, SP2 Sacas, SP9, SP0 e Outros
+            const totalTipologia = sp2p + sp2s + sp9 + sp0 + outros;
+            document.getElementById('display-total-tipologia').textContent = totalTipologia;
 
             // Atualização do Gráfico de Barras (Distribuição por Volume)
             const kpiValues = [sp2p, sp2s, sp9, sp0, outros, consol, avarias, exped];
